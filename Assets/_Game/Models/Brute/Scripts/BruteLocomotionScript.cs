@@ -9,7 +9,7 @@ public class BruteLocomotionScript : MonoBehaviour
     private Animator animator;
     private CharacterController characterController;
 
-    [SerializeField] private float _speed = 5f;
+    [SerializeField] private float _speed = 50f;
     [SerializeField] private float _angularDampingTime = 2.5f;
     [SerializeField] private float _deadZone = 10f;
     [SerializeField] private float _gravity = 9.81f;
