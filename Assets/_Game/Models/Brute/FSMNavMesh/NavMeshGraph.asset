@@ -1,0 +1,646 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &-7840526461480584999
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2dd922ae02c94c87a66e46a10a7319b9, type: 3}
+  m_Name: NavMeshGraph Blackboard
+  m_EditorClassIdentifier: Unity.Behavior.Authoring::Unity.Behavior.BehaviorBlackboardAuthoringAsset
+  AssetID:
+    m_Value0: 0
+    m_Value1: 0
+  m_Variables:
+  - rid: 5011819273455665232
+  - rid: 5011819273455665443
+  - rid: 5011819273455665640
+  m_VersionTimestamp: 639319087700281282
+  m_CommandBuffer:
+    m_Commands: []
+  m_RuntimeBlackboardAsset: {fileID: 1087236082566660576}
+  references:
+    version: 2
+    RefIds:
+    - rid: 5011819273455665232
+      type: {class: 'TypedVariableModel`1[[UnityEngine.GameObject, UnityEngine.CoreModule]]', ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      data:
+        ID:
+          m_Value0: 1
+          m_Value1: 0
+        Name: Self
+        IsExposed: 1
+        m_IsShared: 0
+        m_Value: {fileID: 0}
+    - rid: 5011819273455665443
+      type: {class: 'TypedVariableModel`1[[NavMeshStates, Assembly-CSharp]]', ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      data:
+        ID:
+          m_Value0: 17400902092066615191
+          m_Value1: 18259623915430857267
+        Name: State
+        IsExposed: 1
+        m_IsShared: 0
+        m_Value: 0
+    - rid: 5011819273455665640
+      type: {class: 'TypedVariableModel`1[[System.Single, mscorlib]]', ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      data:
+        ID:
+          m_Value0: 16647149486465088501
+          m_Value1: 17544765727607956202
+        Name: WaitTime
+        IsExposed: 1
+        m_IsShared: 0
+        m_Value: 5
+--- !u!114 &-2056527883784137535
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: db920e62f70f420bb33c771449926fa4, type: 3}
+  m_Name: NavMeshGraph
+  m_EditorClassIdentifier: Unity.Behavior::Unity.Behavior.BehaviorGraph
+  Graphs:
+  - rid: 5011819273455665233
+  m_DebugInfo: {fileID: 7831085500311084688}
+  m_WasCompileWithPlaceholderNode: 0
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
+    - rid: 5011819273455665233
+      type: {class: BehaviorGraphModule, ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        AuthoringAssetID:
+          m_Value0: 6081837835870969975
+          m_Value1: 16460638901314557930
+        m_DebugInfo: {fileID: 7831085500311084688}
+        BlackboardReference:
+          rid: 5011819273455665234
+        BlackboardGroupReferences: []
+        Root:
+          rid: 5011819273455665660
+        m_VersionTimestamp: 639319097471881459
+    - rid: 5011819273455665234
+      type: {class: BlackboardReference, ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        m_Blackboard:
+          rid: 5011819273455665236
+        m_Source: {fileID: 1087236082566660576}
+    - rid: 5011819273455665236
+      type: {class: Blackboard, ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        m_Variables:
+        - rid: 5011819273455665651
+        - rid: 5011819273455665652
+        - rid: 5011819273455665653
+    - rid: 5011819273455665651
+      type: {class: 'BlackboardVariable`1[[UnityEngine.GameObject, UnityEngine.CoreModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 1
+          m_Value1: 0
+        Name: Self
+        m_Value: {fileID: 0}
+    - rid: 5011819273455665652
+      type: {class: 'BlackboardVariable`1[[NavMeshStates, Assembly-CSharp]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 17400902092066615191
+          m_Value1: 18259623915430857267
+        Name: State
+        m_Value: 0
+    - rid: 5011819273455665653
+      type: {class: 'BlackboardVariable`1[[System.Single, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 16647149486465088501
+          m_Value1: 17544765727607956202
+        Name: WaitTime
+        m_Value: 5
+    - rid: 5011819273455665660
+      type: {class: Start, ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        ID:
+          m_Value0: 5472129832994020898
+          m_Value1: 2702397570711097824
+        Graph:
+          rid: 5011819273455665233
+        m_Parent:
+          rid: -2
+        m_Child:
+          rid: 5011819273455665661
+        Repeat: 1
+        AllowMultipleRepeatsPerTick: 0
+    - rid: 5011819273455665661
+      type: {class: SwitchComposite, ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        ID:
+          m_Value0: 8913321466434956037
+          m_Value1: 8747131396327400469
+        Graph:
+          rid: 5011819273455665233
+        m_Parent:
+          rid: 5011819273455665660
+        m_Children:
+        - rid: 5011819273455665662
+        - rid: 5011819273455665663
+        m_RegisteredObservers: []
+        EnumVariable:
+          rid: 5011819273455665652
+    - rid: 5011819273455665662
+      type: {class: NpcWaitStateAction, ns: , asm: Assembly-CSharp}
+      data:
+        ID:
+          m_Value0: 3664672378307228874
+          m_Value1: 17634159300993568081
+        Graph:
+          rid: 5011819273455665233
+        m_Parent:
+          rid: 5011819273455665661
+        waitTime:
+          rid: 5011819273455665664
+    - rid: 5011819273455665663
+      type: {class: Patrol3DifferentSpotsAction, ns: , asm: Assembly-CSharp}
+      data:
+        ID:
+          m_Value0: 2827896595132028454
+          m_Value1: 7883415179169732289
+        Graph:
+          rid: 5011819273455665233
+        m_Parent:
+          rid: 5011819273455665661
+        state:
+          rid: 5011819273455665665
+    - rid: 5011819273455665664
+      type: {class: 'BlackboardVariable`1[[System.Single, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 0
+          m_Value1: 0
+        Name: 
+        m_Value: 0
+    - rid: 5011819273455665665
+      type: {class: 'BlackboardVariable`1[[NavMeshStates, Assembly-CSharp]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 0
+          m_Value1: 0
+        Name: 
+        m_Value: 0
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bad8f2220607dac4db5082ff333fafb8, type: 3}
+  m_Name: NavMeshGraph
+  m_EditorClassIdentifier: Unity.Behavior.Authoring::Unity.Behavior.BehaviorAuthoringGraph
+  Blackboard: {fileID: -7840526461480584999}
+  m_Description: 
+  m_Nodes:
+  - rid: 5011819273455665238
+  - rid: 5011819273455665243
+  - rid: 5011819273455665449
+  - rid: 5011819273455665450
+  - rid: 5011819273455665513
+  - rid: 5011819273455665522
+  m_VersionTimestamp: 639319097471881459
+  m_SerializedVersion: 3
+  m_DebugInfo: {fileID: 7831085500311084688}
+  m_RuntimeGraph: {fileID: -2056527883784137535}
+  AssetID:
+    m_Value0: 6081837835870969975
+    m_Value1: 16460638901314557930
+  Story:
+    Story: 
+    StoryVariableNames: []
+    Variables: []
+  m_NodeModelsInfo:
+  - Name: On Start
+    Story: 
+    RuntimeTypeString: Unity.Behavior.Start, Unity.Behavior, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+    RuntimeTypeID:
+      m_Value0: 3335272451348827663
+      m_Value1: 11549843281177505721
+    Variables: []
+    NamedChildren: []
+    IsPlaceholder: 0
+  - Name: Switch
+    Story: 
+    RuntimeTypeString: Unity.Behavior.SwitchComposite, Unity.Behavior, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+    RuntimeTypeID:
+      m_Value0: 7697158487413557231
+      m_Value1: 14836087705204215232
+    Variables:
+    - Name: EnumVariable
+      Type:
+        m_SerializableType: Unity.Behavior.BlackboardVariable, Unity.Behavior, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+      Tooltip: 
+    NamedChildren: []
+    IsPlaceholder: 0
+  - Name: Npc Wait State
+    Story: Wait 5 Seconds Then Go To Patrol State
+    RuntimeTypeString: NpcWaitStateAction, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+    RuntimeTypeID:
+      m_Value0: 2686472990850509593
+      m_Value1: 3447408332250980474
+    Variables:
+    - Name: waitTime
+      Type:
+        m_SerializableType: System.Single, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+      Tooltip: 
+    NamedChildren: []
+    IsPlaceholder: 0
+  - Name: Patrol 3 Different Spots
+    Story: pick three different spots a patrol them
+    RuntimeTypeString: Patrol3DifferentSpotsAction, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+    RuntimeTypeID:
+      m_Value0: 11792589717546440088
+      m_Value1: 9651597758894387283
+    Variables:
+    - Name: state
+      Type:
+        m_SerializableType: NavMeshStates, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+      Tooltip: 
+    NamedChildren: []
+    IsPlaceholder: 0
+  m_Blackboards: []
+  m_MainBlackboardAuthoringAsset: {fileID: -7840526461480584999}
+  m_CommandBuffer:
+    m_Commands: []
+  m_SubgraphsInfo: []
+  m_BlackboardMissingManagedRef: 0
+  m_GraphMissingManagedRef: 0
+  m_HasMissingTypeInManagedRef: 0
+  m_EnumDependencyCache:
+    Entries:
+    - EnumTypeId: NavMeshStates, Assembly-CSharp
+      SignatureHash: 1f511f3cd6b5e4caf62e1e5d1d44a727
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
+    - rid: 5011819273455665238
+      type: {class: StartNodeModel, ns: Unity.Behavior, asm: Unity.Behavior.Authoring}
+      data:
+        Position: {x: -24.800001, y: -66.40001}
+        ID:
+          m_Value0: 5472129832994020898
+          m_Value1: 2702397570711097824
+        Parents: []
+        PortModels:
+        - rid: 5011819273455665239
+        NodeType:
+          m_SerializableType: Unity.Behavior.Start, Unity.Behavior, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        NodeTypeID:
+          m_Value0: 3335272451348827663
+          m_Value1: 11549843281177505721
+        m_FieldValues: []
+        Repeat: 1
+        AllowMultipleRepeatsPerTick: 0
+    - rid: 5011819273455665239
+      type: {class: PortModel, ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      data:
+        m_Name: OutputPort
+        m_PortDataFlowType: 1
+        m_IsFloating: 0
+        m_NodeModel:
+          rid: 5011819273455665238
+        m_Connections:
+        - rid: 5011819273455665244
+    - rid: 5011819273455665243
+      type: {class: SwitchNodeModel, ns: Unity.Behavior, asm: Unity.Behavior.Authoring}
+      data:
+        Position: {x: -19.399988, y: 29.3}
+        ID:
+          m_Value0: 8913321466434956037
+          m_Value1: 8747131396327400469
+        Parents: []
+        PortModels:
+        - rid: 5011819273455665244
+        - rid: 5011819273455665451
+        - rid: 5011819273455665452
+        NodeType:
+          m_SerializableType: Unity.Behavior.SwitchComposite, Unity.Behavior, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        NodeTypeID:
+          m_Value0: 7697158487413557231
+          m_Value1: 14836087705204215232
+        m_FieldValues:
+        - rid: 5011819273455665246
+        m_Mode: 0
+    - rid: 5011819273455665244
+      type: {class: PortModel, ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      data:
+        m_Name: InputPort
+        m_PortDataFlowType: 0
+        m_IsFloating: 0
+        m_NodeModel:
+          rid: 5011819273455665243
+        m_Connections:
+        - rid: 5011819273455665239
+    - rid: 5011819273455665246
+      type: {class: BehaviorGraphNodeModel/FieldModel, ns: Unity.Behavior, asm: Unity.Behavior.Authoring}
+      data:
+        FieldName: EnumVariable
+        Type:
+          m_SerializableType: System.Enum, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+        LocalValue:
+          rid: 5011819273455665247
+        LinkedVariable:
+          rid: 5011819273455665561
+    - rid: 5011819273455665247
+      type: {class: 'BlackboardVariable`1[[System.Enum, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 0
+          m_Value1: 0
+        Name: 
+    - rid: 5011819273455665449
+      type: {class: FloatingPortNodeModel, ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      data:
+        Position: {x: -186.60002, y: 129.3}
+        ID:
+          m_Value0: 2856258044133062646
+          m_Value1: 14594687445919564436
+        Parents: []
+        PortModels:
+        - rid: 5011819273455665453
+        - rid: 5011819273455665454
+        ParentNodeID:
+          m_Value0: 8913321466434956037
+          m_Value1: 8747131396327400469
+        PortName: Wait
+        Metadata: 0000000000000000
+    - rid: 5011819273455665450
+      type: {class: FloatingPortNodeModel, ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      data:
+        Position: {x: 147.00003, y: 121.299965}
+        ID:
+          m_Value0: 16703956569245619520
+          m_Value1: 522619096703090771
+        Parents: []
+        PortModels:
+        - rid: 5011819273455665455
+        - rid: 5011819273455665456
+        ParentNodeID:
+          m_Value0: 8913321466434956037
+          m_Value1: 8747131396327400469
+        PortName: Patrol
+        Metadata: 0000000000000001
+    - rid: 5011819273455665451
+      type: {class: PortModel, ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      data:
+        m_Name: Wait
+        m_PortDataFlowType: 1
+        m_IsFloating: 1
+        m_NodeModel:
+          rid: 5011819273455665243
+        m_Connections:
+        - rid: 5011819273455665453
+    - rid: 5011819273455665452
+      type: {class: PortModel, ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      data:
+        m_Name: Patrol
+        m_PortDataFlowType: 1
+        m_IsFloating: 1
+        m_NodeModel:
+          rid: 5011819273455665243
+        m_Connections:
+        - rid: 5011819273455665455
+    - rid: 5011819273455665453
+      type: {class: PortModel, ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      data:
+        m_Name: InputPort
+        m_PortDataFlowType: 0
+        m_IsFloating: 1
+        m_NodeModel:
+          rid: 5011819273455665449
+        m_Connections:
+        - rid: 5011819273455665451
+    - rid: 5011819273455665454
+      type: {class: PortModel, ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      data:
+        m_Name: OutputPort
+        m_PortDataFlowType: 1
+        m_IsFloating: 0
+        m_NodeModel:
+          rid: 5011819273455665449
+        m_Connections:
+        - rid: 5011819273455665514
+    - rid: 5011819273455665455
+      type: {class: PortModel, ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      data:
+        m_Name: InputPort
+        m_PortDataFlowType: 0
+        m_IsFloating: 1
+        m_NodeModel:
+          rid: 5011819273455665450
+        m_Connections:
+        - rid: 5011819273455665452
+    - rid: 5011819273455665456
+      type: {class: PortModel, ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      data:
+        m_Name: OutputPort
+        m_PortDataFlowType: 1
+        m_IsFloating: 0
+        m_NodeModel:
+          rid: 5011819273455665450
+        m_Connections:
+        - rid: 5011819273455665523
+    - rid: 5011819273455665513
+      type: {class: ActionNodeModel, ns: Unity.Behavior, asm: Unity.Behavior.Authoring}
+      data:
+        Position: {x: -210.43192, y: 247.6354}
+        ID:
+          m_Value0: 3664672378307228874
+          m_Value1: 17634159300993568081
+        Parents: []
+        PortModels:
+        - rid: 5011819273455665514
+        - rid: 5011819273455665515
+        NodeType:
+          m_SerializableType: NpcWaitStateAction, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        NodeTypeID:
+          m_Value0: 2686472990850509593
+          m_Value1: 3447408332250980474
+        m_FieldValues:
+        - rid: 5011819273455665656
+    - rid: 5011819273455665514
+      type: {class: PortModel, ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      data:
+        m_Name: InputPort
+        m_PortDataFlowType: 0
+        m_IsFloating: 0
+        m_NodeModel:
+          rid: 5011819273455665513
+        m_Connections:
+        - rid: 5011819273455665454
+    - rid: 5011819273455665515
+      type: {class: PortModel, ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      data:
+        m_Name: OutputPort
+        m_PortDataFlowType: 1
+        m_IsFloating: 0
+        m_NodeModel:
+          rid: 5011819273455665513
+        m_Connections: []
+    - rid: 5011819273455665522
+      type: {class: ActionNodeModel, ns: Unity.Behavior, asm: Unity.Behavior.Authoring}
+      data:
+        Position: {x: 147.58406, y: 255.61769}
+        ID:
+          m_Value0: 2827896595132028454
+          m_Value1: 7883415179169732289
+        Parents: []
+        PortModels:
+        - rid: 5011819273455665523
+        - rid: 5011819273455665524
+        NodeType:
+          m_SerializableType: Patrol3DifferentSpotsAction, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        NodeTypeID:
+          m_Value0: 11792589717546440088
+          m_Value1: 9651597758894387283
+        m_FieldValues:
+        - rid: 5011819273455665602
+    - rid: 5011819273455665523
+      type: {class: PortModel, ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      data:
+        m_Name: InputPort
+        m_PortDataFlowType: 0
+        m_IsFloating: 0
+        m_NodeModel:
+          rid: 5011819273455665522
+        m_Connections:
+        - rid: 5011819273455665456
+    - rid: 5011819273455665524
+      type: {class: PortModel, ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      data:
+        m_Name: OutputPort
+        m_PortDataFlowType: 1
+        m_IsFloating: 0
+        m_NodeModel:
+          rid: 5011819273455665522
+        m_Connections: []
+    - rid: 5011819273455665561
+      type: {class: 'TypedVariableModel`1[[NavMeshStates, Assembly-CSharp]]', ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      data:
+        ID:
+          m_Value0: 17400902092066615191
+          m_Value1: 18259623915430857267
+        Name: State
+        IsExposed: 1
+        m_IsShared: 0
+        m_Value: 0
+    - rid: 5011819273455665602
+      type: {class: BehaviorGraphNodeModel/FieldModel, ns: Unity.Behavior, asm: Unity.Behavior.Authoring}
+      data:
+        FieldName: state
+        Type:
+          m_SerializableType: NavMeshStates, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        LocalValue:
+          rid: 5011819273455665603
+        LinkedVariable:
+          rid: -2
+    - rid: 5011819273455665603
+      type: {class: 'BlackboardVariable`1[[NavMeshStates, Assembly-CSharp]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 0
+          m_Value1: 0
+        Name: 
+        m_Value: 0
+    - rid: 5011819273455665656
+      type: {class: BehaviorGraphNodeModel/FieldModel, ns: Unity.Behavior, asm: Unity.Behavior.Authoring}
+      data:
+        FieldName: waitTime
+        Type:
+          m_SerializableType: System.Single, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+        LocalValue:
+          rid: 5011819273455665657
+        LinkedVariable:
+          rid: -2
+    - rid: 5011819273455665657
+      type: {class: 'BlackboardVariable`1[[System.Single, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 0
+          m_Value1: 0
+        Name: 
+        m_Value: 0
+--- !u!114 &1087236082566660576
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5c02bb70996b49eba31d0c206e28da24, type: 3}
+  m_Name: NavMeshGraph Blackboard
+  m_EditorClassIdentifier: Unity.Behavior::Unity.Behavior.RuntimeBlackboardAsset
+  VersionTimestamp: 639319087700281282
+  AssetID:
+    m_Value0: 0
+    m_Value1: 0
+  m_Blackboard:
+    m_Variables:
+    - rid: 5011819273455665240
+    - rid: 5011819273455665447
+    - rid: 5011819273455665645
+  m_SharedBlackboardVariableGuids: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 5011819273455665240
+      type: {class: 'BlackboardVariable`1[[UnityEngine.GameObject, UnityEngine.CoreModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 1
+          m_Value1: 0
+        Name: Self
+        m_Value: {fileID: 0}
+    - rid: 5011819273455665447
+      type: {class: 'BlackboardVariable`1[[NavMeshStates, Assembly-CSharp]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 17400902092066615191
+          m_Value1: 18259623915430857267
+        Name: State
+        m_Value: 0
+    - rid: 5011819273455665645
+      type: {class: 'BlackboardVariable`1[[System.Single, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 16647149486465088501
+          m_Value1: 17544765727607956202
+        Name: WaitTime
+        m_Value: 5
+--- !u!114 &7831085500311084688
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b27bb6d9a2c8d540a10dff10acc543e, type: 3}
+  m_Name: NavMeshGraph Debug Info
+  m_EditorClassIdentifier: Unity.Behavior::Unity.Behavior.BehaviorGraphDebugInfo
+  m_CodeBreakPointsList: []
