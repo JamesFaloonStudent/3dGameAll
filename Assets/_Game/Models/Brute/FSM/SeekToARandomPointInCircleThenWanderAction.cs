@@ -21,6 +21,8 @@ public partial class SeekToARandomPointInCircleThenWanderAction : Action
         behaviourGraphAgent = GameObject.GetComponent<BehaviorGraphAgent>();
         behaviourGraphAgent.BlackboardReference.GetVariable("FSMBehaviourStates", out state);
         seekBehaviour = GameObject.GetComponent<FSMSeek>();
+        // Only one steering behaviour may drive the agent at a time
+        GameObject.GetComponent<FSMWander>().StopWandering();
         seekBehaviour.StartSeeking();
         return Status.Running;
     }

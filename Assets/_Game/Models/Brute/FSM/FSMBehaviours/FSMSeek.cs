@@ -19,16 +19,10 @@ public class FSMSeek : FSMSteeringBehaviourBase
 
 
 
-    // Picks a new destination each time this behaviour is switched on
-    void OnEnable()
-    {
-        target = GetRandomPointInCircle(seekRadius);
-    }
-
-    
-
     public void StartSeeking()
     {
+        // Picks a new destination every time seeking starts
+        target = GetRandomPointInCircle(seekRadius);
         enabled = true;
     }
 

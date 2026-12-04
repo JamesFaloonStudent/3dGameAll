@@ -34,6 +34,8 @@ public partial class WanderAsLongAsYouAreNotPastACertainDistanceAction : Action
 
 
         Debug.Log("Starting to WANDER");
+        // Only one steering behaviour may drive the agent at a time
+        GameObject.GetComponent<FSMSeek>().StopSeeking();
         wanderBehaviour.StartWandering();
 
         return Status.Running;
