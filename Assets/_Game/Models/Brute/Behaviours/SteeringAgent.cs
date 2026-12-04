@@ -73,7 +73,7 @@ public class SteeringAgent : MonoBehaviour
     }
 
 
-    private void OnAnimatorMove()
+    private void OnAatorMove()
     {
         if (Time.deltaTime > 0.0f && useRootMotion == true)
         {
@@ -103,8 +103,7 @@ public class SteeringAgent : MonoBehaviour
             velocity = Vector3.zero;
             if (animator != null)
             {
-                animator.SetFloat("MoveX", 0.0f);
-                animator.SetFloat("MoveZ", 0.0f);
+                animator.SetFloat("Speed", 0.0f);
             }
         }
 
@@ -119,9 +118,7 @@ public class SteeringAgent : MonoBehaviour
             float speed = velocity.magnitude;
             if (animator != null)
             {
-                // Locomotion blend tree is driven by MoveX/MoveZ (forward walk at MoveZ = 1)
-                animator.SetFloat("MoveX", 0.0f);
-                animator.SetFloat("MoveZ", speed / maxSpeed);
+                animator.SetFloat("Speed", speed);
             }
         }
 

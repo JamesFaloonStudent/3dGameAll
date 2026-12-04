@@ -6572,7 +6572,7 @@ GameObject:
   - component: {fileID: 1553071672}
   m_Layer: 0
   m_Name: Stairs
-  m_TagString: Untagged
+  m_TagString: Origin
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -13650,7 +13650,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: f7d3811b1d0a5754cb5b6ce32db69ea6, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 20.45
+      value: 19.33
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: f7d3811b1d0a5754cb5b6ce32db69ea6, type: 3}
       propertyPath: m_LocalPosition.y
@@ -13718,6 +13718,18 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: f7d3811b1d0a5754cb5b6ce32db69ea6, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1974846721}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: f7d3811b1d0a5754cb5b6ce32db69ea6, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1974846728}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: f7d3811b1d0a5754cb5b6ce32db69ea6, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1974846727}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: f7d3811b1d0a5754cb5b6ce32db69ea6, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1974846726}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: f7d3811b1d0a5754cb5b6ce32db69ea6, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1974846730}
   m_SourcePrefab: {fileID: 100100000, guid: f7d3811b1d0a5754cb5b6ce32db69ea6, type: 3}
 --- !u!1 &1974846719 stripped
 GameObject:
@@ -13784,6 +13796,96 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: f7d3811b1d0a5754cb5b6ce32db69ea6, type: 3}
   m_PrefabInstance: {fileID: 1974846718}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1974846726
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1974846719}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 28d15bfa17afcfa44b64dd05be56947b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FSMWander
+  weight: 1
+  target: {x: 0, y: 0, z: 0}
+  steeringAgent: {fileID: 0}
+  useMouseInput: 1
+  desiredVelocity: {x: 0, y: 0, z: 0}
+  wanderDistance: 2
+  wanderRadius: 1
+  wanderJitter: 20
+  maxWanderDistance: 20
+--- !u!114 &1974846727
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1974846719}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8c3f0aebeb79cf4793d47e795552623, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SteeringAgent
+  mass: 1
+  maxSpeed: 10
+  maxForce: 10
+  velocity: {x: 0, y: 0, z: 0}
+  steeringBehaviours: []
+  angularDampingTime: 5
+  deadZone: 10
+  reachedGoal: 0
+  useRootMotion: 1
+  useGravity: 1
+--- !u!114 &1974846728
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1974846719}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f0038c16c34866b4f9e25c9c0dc0f7e6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Behavior::Unity.Behavior.BehaviorGraphAgent
+  m_Graph: {fileID: -4471622640984202305, guid: 36867e806718bfa4a82a281f070eab80, type: 2}
+  m_BlackboardVariableOverridesList:
+  - rid: 5011819273455665719
+  m_OriginalGraph: {fileID: 0}
+  m_IsInitialised: 0
+  m_IsStarted: 0
+  references:
+    version: 2
+    RefIds:
+    - rid: 5011819273455665719
+      type: {class: 'BlackboardVariable`1[[UnityEngine.GameObject, UnityEngine.CoreModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 1
+          m_Value1: 0
+        Name: Self
+        m_Value: {fileID: 1974846719}
+--- !u!114 &1974846730
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1974846719}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9e9b0977dabbb2146b5b237ef4e16179, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FSMSeek
+  weight: 1
+  target: {x: 0, y: 0, z: 0}
+  steeringAgent: {fileID: 0}
+  useMouseInput: 1
+  seekRadius: 20
+  arrivalDistance: 1
 --- !u!43 &2007932316
 Mesh:
   m_ObjectHideFlags: 0
