@@ -26,6 +26,8 @@ public partial class Patrol3DifferentSpotsAction : Action
     {
 
         behaviourGraphAgent = GameObject.GetComponent<BehaviorGraphAgent>();
+
+        
         if (behaviourGraphAgent == null ||
             !behaviourGraphAgent.BlackboardReference.GetVariable("State", out state))
         {
