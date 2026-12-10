@@ -3757,6 +3757,7 @@ MonoBehaviour:
   m_Graph: {fileID: 7851106502416864097, guid: d524ae6118aafc44ab0f1b0bda2edb3e, type: 2}
   m_BlackboardVariableOverridesList:
   - rid: 5011819327577129071
+  - rid: 5011819327577129072
   m_OriginalGraph: {fileID: 0}
   m_IsInitialised: 0
   m_IsStarted: 0
@@ -3771,6 +3772,14 @@ MonoBehaviour:
           m_Value1: 0
         Name: Self
         m_Value: {fileID: 1201547193}
+    - rid: 5011819327577129072
+      type: {class: 'BlackboardVariable`1[[System.Boolean, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 12800226698320617362
+          m_Value1: 13331151469486169395
+        Name: Crossed5Waypoints
+        m_Value: 0
 --- !u!114 &1201547202
 MonoBehaviour:
   m_ObjectHideFlags: 0
