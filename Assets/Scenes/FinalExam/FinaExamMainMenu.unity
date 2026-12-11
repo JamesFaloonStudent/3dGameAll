@@ -1261,7 +1261,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8f3ab3b5c59687741bd5544396484e1f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerPrefsHUDController
-  canvas: {fileID: 0}
+  canvas: {fileID: 1078932273}
   npc1ClickedCounterText: {fileID: 862304922}
   npc2ClickedCounterText: {fileID: 1134790}
   npc3ClickedCounterText: {fileID: 267966066}

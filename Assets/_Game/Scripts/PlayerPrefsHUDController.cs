@@ -12,7 +12,7 @@ public class PlayerPrefsHUDController : MonoBehaviour
     public const string NPC3_CLICKED = "NPC3ClickedCounter";
 
     [SerializeField]
-    private CanvasGroup canvas;
+    private Canvas canvas;
 
     [SerializeField]
     private TextMeshProUGUI npc1ClickedCounterText;
@@ -31,10 +31,6 @@ public class PlayerPrefsHUDController : MonoBehaviour
             return;
         }
 
-        // Set the canvas to be visible at the start of the game
-        canvas.alpha = 1f;
-        canvas.interactable = true;
-        canvas.blocksRaycasts = true;
         DontDestroyOnLoad(canvas.gameObject);
     }
 
