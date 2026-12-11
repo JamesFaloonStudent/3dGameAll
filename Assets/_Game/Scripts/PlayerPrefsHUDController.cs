@@ -1,0 +1,103 @@
+using UnityEngine;
+using TMPro;
+
+public class PlayerPrefsHUDController : MonoBehaviour
+{
+
+
+    // Define the keys for the PlayerPrefs as consts 
+    public const string NPC1_CLICKED = "NPC1ClickedCounter";
+    public const string NPC2_CLICKED = "NPC2ClickedCounter";
+
+    public const string NPC3_CLICKED = "NPC3ClickedCounter";
+
+    [SerializeField]
+    private CanvasGroup canvas;
+
+    [SerializeField]
+    private TextMeshProUGUI npc1ClickedCounterText;
+
+    [SerializeField]
+    private TextMeshProUGUI npc2ClickedCounterText;
+
+    [SerializeField]
+    private TextMeshProUGUI npc3ClickedCounterText;
+
+    void Awake()
+    {
+        if (canvas == null)
+        {
+            Debug.LogError("Canvas reference is not assigned in the inspector.");
+            return;
+        }
+
+        // Set the canvas to be visible at the start of the game
+        canvas.alpha = 1f;
+        canvas.interactable = true;
+        canvas.blocksRaycasts = true;
+        DontDestroyOnLoad(canvas.gameObject);
+    }
+
+
+    void Start()
+    {
+        if (npc1ClickedCounterText == null || npc2ClickedCounterText == null || npc3ClickedCounterText == null)
+        {
+            Debug.LogError("One or more TextMeshProUGUI references are not assigned in the inspector.");
+            return;
+        }
+
+        UpdateNPC1ClickedCounterText();
+        UpdateNPC2ClickedCounterText();
+        UpdateNPC3ClickedCounterText();
+    }
+
+
+
+    // Update the text of the NPC clicked counters based on the values stored in PlayerPrefs 
+    public void UpdateNPC1ClickedCounterText()
+    {
+        int npc1ClickedCount = PlayerPrefs.GetInt(NPC1_CLICKED, 0);
+        npc1ClickedCounterText.text = "NPC 1 Clicked: " + npc1ClickedCount.ToString();
+    }
+
+    public void UpdateNPC2ClickedCounterText()
+    {
+        int npc2ClickedCount = PlayerPrefs.GetInt(NPC2_CLICKED, 0);
+        npc2ClickedCounterText.text = "NPC 2 Clicked: " + npc2ClickedCount.ToString();
+    }
+
+    public void UpdateNPC3ClickedCounterText()
+    {
+        int npc3ClickedCount = PlayerPrefs.GetInt(NPC3_CLICKED, 0);
+        npc3ClickedCounterText.text = "NPC 3 Clicked: " + npc3ClickedCount.ToString();
+    }
+    
+    public void ClearPlayerPrefs()
+    {
+        PlayerPrefs.DeleteAll();
+    }
+
+
+    // Add 1 to the clicked counter for the specified NPC
+    public void Add1ToNPC1ClickedCounter()
+    {
+        int currentCount = PlayerPrefs.GetInt(NPC1_CLICKED, 0);
+        PlayerPrefs.SetInt(NPC1_CLICKED, currentCount + 1);
+    }
+
+    public void Add1ToNPC2ClickedCounter()
+    {
+        int currentCount = PlayerPrefs.GetInt(NPC2_CLICKED, 0);
+        PlayerPrefs.SetInt(NPC2_CLICKED, currentCount + 1);
+    }
+
+    public void Add1ToNPC3ClickedCounter()
+    {
+        int currentCount = PlayerPrefs.GetInt(NPC3_CLICKED, 0);
+        PlayerPrefs.SetInt(NPC3_CLICKED, currentCount + 1);
+    }
+
+
+   
+}
