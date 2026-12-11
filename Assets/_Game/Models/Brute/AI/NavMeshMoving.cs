@@ -93,7 +93,7 @@ public class NavMeshMoving : MonoBehaviour
     }
 
 
-      bool GoTo(int index)
+     bool GoTo(int index)
      {
          if (NavMesh.SamplePosition(waypoints[index], out NavMeshHit hit, sampleRadius, NavMesh.AllAreas))
          {
