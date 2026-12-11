@@ -32,8 +32,6 @@ public class NPC2FSMController : MonoBehaviour
     [SerializeField]
     private float viewAngle = 90.0f;
     [SerializeField]
-    private float eyeHeight = 1.6f;
-    [SerializeField]
     private float danceCooldown = 10.0f;
 
     private float nextDanceTime;
@@ -153,17 +151,6 @@ public class NPC2FSMController : MonoBehaviour
         // Check angle
         float angleToPlayer = Vector3.Angle(transform.forward, directionToPlayer);
         if (angleToPlayer > viewAngle / 2f) return false;
-
-        // Check for obstacles between our eyes and the player's chest
-        Vector3 eyePosition = transform.position + Vector3.up * eyeHeight;
-        Vector3 chestPosition = player.transform.position + Vector3.up;
-        if (Physics.Linecast(eyePosition, chestPosition, out RaycastHit hit, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore))
-        {
-            if (!hit.transform.IsChildOf(player.transform))
-            {
-                return false; // Something is blocking the view
-            }
-        }
 
         return true; // Player is visible
     }
