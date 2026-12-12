@@ -5,15 +5,9 @@ EditorBuildSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Scenes:
-  - enabled: 0
-    path: Assets/Scenes/SampleScene.unity
-    guid: 99c9720ab356a0642a771bea13969a05
-  - enabled: 0
-    path: Assets/Scenes/Assignment2MenuScene.unity
-    guid: 3b9f8fdbe98133c46b08673e62ced9be
-  - enabled: 0
-    path: Assets/Scenes/Assignment2GameScene.unity
-    guid: 0a635d4f20b94bd428cdab4338734dc1
+  - enabled: 1
+    path: Assets/Scenes/FinalExam/FinalExamBootScene.unity
+    guid: 2d685ce5ec5d49b48b1d5ef0f2572632
   - enabled: 1
     path: Assets/Scenes/FinalExam/FinaExamMainMenu.unity
     guid: 58c51512f96804f4eb183cd7fddd8ced
