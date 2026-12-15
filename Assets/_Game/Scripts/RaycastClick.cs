@@ -39,7 +39,6 @@ public class RaycastClick : MonoBehaviour
 
     }
 
-    // Each NPC is identified by the script that drives it
     private void CheckNPCClicked(Collider clickedCollider)
     {
         PlayerPrefsHUDController hud = FindAnyObjectByType<PlayerPrefsHUDController>();
@@ -68,7 +67,6 @@ public class RaycastClick : MonoBehaviour
         }
     }
 
-    // Add one to the NPC's counter. On the last click, destroy the NPC and reset the counter to 0
     private void CountClick(string prefKey, GameObject npc)
     {
         int clickCount = PlayerPrefs.GetInt(prefKey, 0) + 1;

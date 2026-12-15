@@ -11,6 +11,9 @@ public class PlayerPrefsHUDController : MonoBehaviour
 
     public const string NPC3_CLICKED = "NPC3ClickedCounter";
 
+    // The one HUD that is kept alive across scenes
+    private static PlayerPrefsHUDController instance;
+
     [SerializeField]
     private Canvas canvas;
 
@@ -25,12 +28,22 @@ public class PlayerPrefsHUDController : MonoBehaviour
 
     void Awake()
     {
+        // Reloading the main menu creates a second HUD, so remove the new copy
+        if (instance != null && instance != this)
+        {
+            // Deactivate first because Destroy waits until the end of the frame
+            gameObject.SetActive(false);
+            Destroy(gameObject);
+            return;
+        }
+
         if (canvas == null)
         {
             Debug.LogError("Canvas reference is not assigned in the inspector.");
             return;
         }
 
+        instance = this;
         DontDestroyOnLoad(canvas.gameObject);
     }
 
