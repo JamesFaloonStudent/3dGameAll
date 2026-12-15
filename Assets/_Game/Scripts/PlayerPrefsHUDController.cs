@@ -11,6 +11,9 @@ public class PlayerPrefsHUDController : MonoBehaviour
 
     public const string NPC3_CLICKED = "NPC3ClickedCounter";
 
+
+    public const string PLAYER_SEEN = "PlayerSeen";
+
     // The one HUD that is kept alive across scenes
     private static PlayerPrefsHUDController instance;
 
@@ -25,6 +28,9 @@ public class PlayerPrefsHUDController : MonoBehaviour
 
     [SerializeField]
     private TextMeshProUGUI npc3ClickedCounterText;
+
+    [SerializeField]
+    private TextMeshProUGUI playerSeenCounterText;
 
     void Awake()
     {
@@ -59,6 +65,7 @@ public class PlayerPrefsHUDController : MonoBehaviour
         UpdateNPC1ClickedCounterText();
         UpdateNPC2ClickedCounterText();
         UpdateNPC3ClickedCounterText();
+        UpdatePlayerSeenCounterText();
     }
 
 
@@ -80,6 +87,12 @@ public class PlayerPrefsHUDController : MonoBehaviour
     {
         int npc3ClickedCount = PlayerPrefs.GetInt(NPC3_CLICKED, 0);
         npc3ClickedCounterText.text = "NPC 3 Clicked: " + npc3ClickedCount.ToString();
+    }
+
+    public void UpdatePlayerSeenCounterText()
+    {
+        int playerSeenCount = PlayerPrefs.GetInt(PLAYER_SEEN, 0);
+        playerSeenCounterText.text = "Player Seen: " + playerSeenCount.ToString();
     }
     
     public void ClearPlayerPrefs()
@@ -105,6 +118,14 @@ public class PlayerPrefsHUDController : MonoBehaviour
     {
         int currentCount = PlayerPrefs.GetInt(NPC3_CLICKED, 0);
         PlayerPrefs.SetInt(NPC3_CLICKED, currentCount + 1);
+    }
+
+
+    // Add 1 to the PlayerSeen counter
+    public void Add1ToPlayerSeenCounter()
+    {
+        int currentCount = PlayerPrefs.GetInt(PLAYER_SEEN, 0);
+        PlayerPrefs.SetInt(PLAYER_SEEN, currentCount + 1);
     }
 
 

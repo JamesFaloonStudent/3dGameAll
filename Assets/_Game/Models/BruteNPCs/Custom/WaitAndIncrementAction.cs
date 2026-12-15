@@ -44,7 +44,7 @@ public partial class WaitAndIncrementAction : Action
         // counted here, not in OnEnd, which also runs if the node is interrupted
         int timesSeen = PlayerPrefs.GetInt("PlayerSeen", 0) + 1;
         PlayerPrefs.SetInt("PlayerSeen", timesSeen);
-        Debug.Log($"PlayerSeen: {timesSeen}");
+        GameObject.FindGameObjectWithTag("ScoreHUD").GetComponent<PlayerPrefsHUDController>().UpdatePlayerSeenCounterText();
 
         return Status.Success;
     }
